@@ -1,0 +1,12 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+    <!-- Stainless Steel RO Swan-Neck Faucet -->
+    <path android:fillColor="#B0BEC5" android:pathData="M44,86 h32 v18 h-32 z" />
+    <path android:fillColor="#90A4AE" android:pathData="M52,50 h16 v36 h-16 z" />
+    <path android:fillColor="#CFD8DC" android:pathData="M52,50 c0,-26 34,-26 34,2 v12 h-12 v-12 c0,-12 -10,-12 -10,0 z" />
+    <path android:fillColor="#0288D1" android:pathData="M28,62 h24 v8 h-24 z" />
+    <path android:fillColor="#00E5FF" android:pathData="M80,70 c3,5 5,8 5,12 a5,5 0 0 1 -10,0 c0,-4 2,-7 5,-12 z" />
+</vector>

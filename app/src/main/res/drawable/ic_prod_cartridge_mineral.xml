@@ -1,0 +1,11 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+    <!-- Alkaline Mineralizer Filter Cartridge -->
+    <path android:fillColor="#00838F" android:pathData="M38,18 h44 a8,8 0 0 1 8,8 v68 a8,8 0 0 1 -8,8 h-44 a8,8 0 0 1 -8,-8 v-68 a8,8 0 0 1 8,-8 z" />
+    <path android:fillColor="#E0F7FA" android:pathData="M42,30 h36 v60 h-36 z" />
+    <path android:fillColor="#26C6DA" android:pathData="M48,38 a4,4 0 1 0 8,0 a4,4 0 1 0 -8,0 M64,38 a4,4 0 1 0 8,0 a4,4 0 1 0 -8,0 M56,52 a4,4 0 1 0 8,0 a4,4 0 1 0 -8,0 M48,66 a4,4 0 1 0 8,0 a4,4 0 1 0 -8,0 M64,66 a4,4 0 1 0 8,0 a4,4 0 1 0 -8,0" />
+    <path android:fillColor="#004D40" android:pathData="M52,10 h16 v8 h-16 z M52,102 h16 v8 h-16 z" />
+</vector>

@@ -1,0 +1,12 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+    <!-- Pre-Filter Housing & Activated Carbon Filter -->
+    <path android:fillColor="#0288D1" android:pathData="M30,18 h60 v16 h-60 z" />
+    <path android:fillColor="#B3E5FC" android:pathData="M36,34 h48 v68 a12,12 0 0 1 -12,12 h-24 a12,12 0 0 1 -12,-12 z" />
+    <path android:fillColor="#37474F" android:pathData="M44,40 h32 v60 h-32 z" />
+    <path android:fillColor="#01579B" android:pathData="M22,20 h10 v10 h-10 z M88,20 h10 v10 h-10 z" />
+    <path android:fillColor="#00E5FF" android:pathData="M52,54 h16 v30 h-16 z" />
+</vector>

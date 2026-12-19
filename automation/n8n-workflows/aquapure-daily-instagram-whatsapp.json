@@ -1,0 +1,348 @@
+{
+  "name": "AquaPure Daily AI Instagram & WhatsApp Status Automation",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 10,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      },
+      "id": "node_schedule_daily",
+      "name": "Daily 10AM Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [160, 300]
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $env.AQUAPURE_GOOGLE_SHEET_ID }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Products",
+          "mode": "name"
+        }
+      },
+      "id": "node_sheets_read_products",
+      "name": "Read Google Sheets Catalog",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [380, 220],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "CONFIGURE_GOOGLE_SHEETS_CREDENTIAL",
+          "name": "Google Sheets OAuth2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $env.AQUAPURE_GOOGLE_SHEET_ID }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "PostedLog",
+          "mode": "name"
+        }
+      },
+      "id": "node_sheets_read_history",
+      "name": "Read Posted History",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [380, 400],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "CONFIGURE_GOOGLE_SHEETS_CREDENTIAL",
+          "name": "Google Sheets OAuth2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineAll"
+      },
+      "id": "node_merge_catalog",
+      "name": "Merge Catalog & History",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [600, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const products = $('Read Google Sheets Catalog').all().map(i => i.json);\nconst history = $('Read Posted History').all().map(i => i.json);\nconst postedIds = new Set(history.map(h => String(h.product_id || '')).filter(Boolean));\n\n// Pick first unposted product; if all posted, pick the oldest posted one\nlet chosen = products.find(p => p.product_id && !postedIds.has(String(p.product_id)));\nif (!chosen && products.length > 0) {\n  chosen = products[Math.floor(Date.now() / 86400000) % products.length];\n}\nif (!chosen) {\n  throw new Error('Products sheet is empty. Import automation/sheets-template.csv first.');\n}\n\nreturn [{\n  json: {\n    ...chosen,\n    promptText: `Write an engaging Instagram marketing post for AquaPure Smart Water Solutions.\\nProduct: ${chosen.name}\\nCategory: ${chosen.category}\\nPrice: INR ${chosen.customer_price}\\nSpecs: ${chosen.stages}, ${chosen.capacity}\\nDescription: ${chosen.description}\\n\\nReturn ONLY strict JSON with keys: caption (max 110 words, crisp, benefit-focused), hashtags (string with 8-12 water/health hashtags), imagePrompt (photorealistic clean commercial studio product photography prompt on white-and-ocean-blue podium with pure water droplets, no text overlay).`\n  }\n}];"
+      },
+      "id": "node_pick_product",
+      "name": "Pick Next Unposted Product",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [820, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={{ $env.GEMINI_API_KEY }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Content-Type", "value": "application/json" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"contents\": [{\n    \"parts\": [{ \"text\": {{ JSON.stringify($json.promptText) }} }]\n  }],\n  \"generationConfig\": {\n    \"responseMimeType\": \"application/json\",\n    \"temperature\": 0.7\n  }\n}"
+      },
+      "id": "node_gemini_caption",
+      "name": "Generate Caption & Image Prompt (Gemini)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1050, 300],
+      "notes": "Free Gemini API tier. Swap URL/header for Groq (https://api.groq.com/openai/v1/chat/completions) if preferred."
+    },
+    {
+      "parameters": {
+        "jsCode": "const prod = $('Pick Next Unposted Product').first().json;\nconst rawText = $json.candidates?.[0]?.content?.parts?.[0]?.text || '{}';\nlet parsed = {};\ntry {\n  parsed = JSON.parse(rawText);\n} catch {\n  parsed = {\n    caption: `Pure hydration starts here with ${prod.name}! Engineered with ${prod.stages} (${prod.capacity}) for crisp, safe drinking water at ₹${prod.customer_price}.`,\n    hashtags: '#AquaPure #SmartWaterSolutions #ROPurifier #CleanDrinkingWater #HealthyHome #WaterPurification',\n    imagePrompt: `Ultra-clean studio product photography of ${prod.name}, modern blue and white water purifier hardware on minimal crystal podium with subtle water droplets, soft daylight, 8k commercial shot, no text`\n  };\n}\nconst fullCaption = `${parsed.caption}\\n\\nPrice: ₹${prod.customer_price} • Order in the AquaPure App\\n\\n${parsed.hashtags}`;\nreturn [{\n  json: {\n    ...prod,\n    caption: fullCaption,\n    imagePrompt: parsed.imagePrompt\n  }\n}];"
+      },
+      "id": "node_parse_ai",
+      "name": "Parse AI Caption JSON",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1270, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://router.huggingface.co/hf-inference/models/black-forest-labs/FLUX.1-schnell",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Authorization", "value": "=Bearer {{ $env.HUGGINGFACE_TOKEN }}" },
+            { "name": "Content-Type", "value": "application/json" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"inputs\": {{ JSON.stringify($json.imagePrompt) }}\n}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        }
+      },
+      "id": "node_hf_image",
+      "name": "Generate Product Image (Hugging Face)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1490, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.imgbb.com/1/upload",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            { "name": "key", "value": "={{ $env.IMGBB_API_KEY }}" }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "parameterType": "formBinaryData",
+              "name": "image",
+              "inputDataFieldName": "data"
+            }
+          ]
+        }
+      },
+      "id": "node_upload_imgbb",
+      "name": "Upload Public Image (ImgBB / Cloudinary)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1710, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://graph.facebook.com/v21.0/{{ $env.IG_BUSINESS_ACCOUNT_ID }}/media",
+        "sendBody": true,
+        "contentType": "form-urlencoded",
+        "bodyParameters": {
+          "parameters": [
+            { "name": "image_url", "value": "={{ $json.data.url }}" },
+            { "name": "caption", "value": "={{ $('Parse AI Caption JSON').first().json.caption }}" },
+            { "name": "access_token", "value": "={{ $env.META_IG_ACCESS_TOKEN }}" }
+          ]
+        }
+      },
+      "id": "node_ig_container",
+      "name": "Meta IG Create Media Container",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1930, 220]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://graph.facebook.com/v21.0/{{ $env.IG_BUSINESS_ACCOUNT_ID }}/media_publish",
+        "sendBody": true,
+        "contentType": "form-urlencoded",
+        "bodyParameters": {
+          "parameters": [
+            { "name": "creation_id", "value": "={{ $json.id }}" },
+            { "name": "access_token", "value": "={{ $env.META_IG_ACCESS_TOKEN }}" }
+          ]
+        }
+      },
+      "id": "node_ig_publish",
+      "name": "Meta IG Publish Post",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [2150, 220]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $env.AQUAPURE_GOOGLE_SHEET_ID }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "PostedLog",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "product_id": "={{ $('Pick Next Unposted Product').first().json.product_id }}",
+            "sku": "={{ $('Pick Next Unposted Product').first().json.sku }}",
+            "ig_media_id": "={{ $json.id }}",
+            "image_url": "={{ $('Upload Public Image (ImgBB / Cloudinary)').first().json.data.url }}",
+            "posted_at": "={{ $now.toISO() }}"
+          }
+        }
+      },
+      "id": "node_sheets_log",
+      "name": "Log Posted Product (Duplicate Guard)",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [2370, 220],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "CONFIGURE_GOOGLE_SHEETS_CREDENTIAL",
+          "name": "Google Sheets OAuth2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{ $env.WAHA_BASE_URL }}",
+              "operation": "isNotEmpty"
+            }
+          ]
+        }
+      },
+      "id": "node_if_waha",
+      "name": "If WAHA Configured (Optional Bonus)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [1930, 420]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.WAHA_BASE_URL }}/api/default/status/image",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "X-Api-Key", "value": "={{ $env.WAHA_API_KEY }}" },
+            { "name": "Content-Type", "value": "application/json" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"file\": { \"url\": {{ JSON.stringify($json.data.url) }} },\n  \"caption\": {{ JSON.stringify($('Parse AI Caption JSON').first().json.caption) }}\n}"
+      },
+      "id": "node_waha_status",
+      "name": "WAHA Post WhatsApp Status",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [2150, 420]
+    }
+  ],
+  "connections": {
+    "Daily 10AM Trigger": {
+      "main": [
+        [
+          { "node": "Read Google Sheets Catalog", "type": "main", "index": 0 },
+          { "node": "Read Posted History", "type": "main", "index": 0 }
+        ]
+      ]
+    },
+    "Read Google Sheets Catalog": {
+      "main": [[{ "node": "Merge Catalog & History", "type": "main", "index": 0 }]]
+    },
+    "Read Posted History": {
+      "main": [[{ "node": "Merge Catalog & History", "type": "main", "index": 1 }]]
+    },
+    "Merge Catalog & History": {
+      "main": [[{ "node": "Pick Next Unposted Product", "type": "main", "index": 0 }]]
+    },
+    "Pick Next Unposted Product": {
+      "main": [[{ "node": "Generate Caption & Image Prompt (Gemini)", "type": "main", "index": 0 }]]
+    },
+    "Generate Caption & Image Prompt (Gemini)": {
+      "main": [[{ "node": "Parse AI Caption JSON", "type": "main", "index": 0 }]]
+    },
+    "Parse AI Caption JSON": {
+      "main": [[{ "node": "Generate Product Image (Hugging Face)", "type": "main", "index": 0 }]]
+    },
+    "Generate Product Image (Hugging Face)": {
+      "main": [[{ "node": "Upload Public Image (ImgBB / Cloudinary)", "type": "main", "index": 0 }]]
+    },
+    "Upload Public Image (ImgBB / Cloudinary)": {
+      "main": [
+        [
+          { "node": "Meta IG Create Media Container", "type": "main", "index": 0 },
+          { "node": "If WAHA Configured (Optional Bonus)", "type": "main", "index": 0 }
+        ]
+      ]
+    },
+    "Meta IG Create Media Container": {
+      "main": [[{ "node": "Meta IG Publish Post", "type": "main", "index": 0 }]]
+    },
+    "Meta IG Publish Post": {
+      "main": [[{ "node": "Log Posted Product (Duplicate Guard)", "type": "main", "index": 0 }]]
+    },
+    "If WAHA Configured (Optional Bonus)": {
+      "main": [[{ "node": "WAHA Post WhatsApp Status", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

@@ -1,0 +1,12 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+    <!-- Submersible & Pressure Water Pump -->
+    <path android:fillColor="#01579B" android:pathData="M40,22 h40 a10,10 0 0 1 10,10 v64 a10,10 0 0 1 -10,10 h-40 a10,10 0 0 1 -10,-10 v-64 a10,10 0 0 1 10,-10 z" />
+    <path android:fillColor="#0288D1" android:pathData="M34,40 h52 v44 h-52 z" />
+    <path android:fillColor="#B3E5FC" android:pathData="M42,48 h36 v4 h-36 z M42,58 h36 v4 h-36 z M42,68 h36 v4 h-36 z" />
+    <path android:fillColor="#546E7A" android:pathData="M52,10 h16 v12 h-16 z" />
+    <path android:fillColor="#263238" android:pathData="M36,96 h48 v10 h-48 z" />
+</vector>

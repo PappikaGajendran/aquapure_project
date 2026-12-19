@@ -1,0 +1,15 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+    <!-- Wall-Mount Smart RO Purifier -->
+    <path android:fillColor="#E3F2FD" android:pathData="M26,14 h68 a10,10 0 0 1 10,10 v72 a10,10 0 0 1 -10,10 h-68 a10,10 0 0 1 -10,-10 v-72 a10,10 0 0 1 10,-10 z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M30,18 h60 a6,6 0 0 1 6,6 v66 a6,6 0 0 1 -6,6 h-60 a6,6 0 0 1 -6,-6 v-66 a6,6 0 0 1 6,-6 z" />
+    <path android:fillColor="#0277BD" android:pathData="M30,18 h60 a6,6 0 0 1 6,6 v22 h-72 v-22 a6,6 0 0 1 6,-6 z" />
+    <path android:fillColor="#29B6F6" android:pathData="M36,48 h48 v30 a4,4 0 0 1 -4,4 h-40 a4,4 0 0 1 -4,-4 z" />
+    <path android:fillColor="#81D4FA" android:pathData="M36,64 q12,-6 24,0 t24,0 v14 a4,4 0 0 1 -4,4 h-40 a4,4 0 0 1 -4,-4 z" />
+    <path android:fillColor="#01579B" android:pathData="M55,82 h10 v10 h-10 z" />
+    <path android:fillColor="#B3E5FC" android:pathData="M48,28 a3,3 0 1 0 6,0 a3,3 0 1 0 -6,0 M60,28 a3,3 0 1 0 6,0 a3,3 0 1 0 -6,0 M72,28 a3,3 0 1 0 6,0 a3,3 0 1 0 -6,0" />
+    <path android:fillColor="#00E5FF" android:pathData="M60,94 c3,4 5,7 5,10 a5,5 0 0 1 -10,0 c0,-3 2,-6 5,-10 z" />
+</vector>

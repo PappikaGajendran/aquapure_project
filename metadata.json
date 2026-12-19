@@ -1,0 +1,6 @@
+{
+  "name": "AquaPure",
+  "description": "AquaPure – Smart Water Solutions: Water purifier e-commerce Android app for customers and dealers with Firebase Firestore, Razorpay test checkout, OpenStreetMap delivery picker, React Admin Panel, and n8n AI Instagram automation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

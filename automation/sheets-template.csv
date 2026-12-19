@@ -1,0 +1,11 @@
+product_id,sku,name,category,customer_price,stages,capacity,description,last_posted_at
+aqp_pur_001,AQP-PUR-001,AquaPure Glacier RO+UV+UF Pro 12L,Water Purifiers,16999,8-Stage RO + UV + UF + Alkaline,12L Food-Grade Tank,"Flagship 8-stage smart wall-mounted purifier with digital TDS display and mineral balance.",
+aqp_pur_002,AQP-PUR-002,AquaPure UnderSink Stealth 800G RO,Water Purifiers,22499,7-Stage Tankless Direct-Flow RO,2.1 L/min Tankless,"Compact under-counter tankless RO purifier built for modular kitchens with zero stagnant water.",
+aqp_pur_003,AQP-PUR-003,AquaPure Copper-Guard RO+UV 10L,Water Purifiers,14499,7-Stage RO + UV + Copper Infusion,10L Detachable Tank,"Active copper infusion chamber paired with high-TDS RO purification up to 2000 ppm.",
+aqp_pur_004,AQP-PUR-004,AquaPure Mineralize Alkaline 15L,Water Purifiers,18999,9-Stage RO + UV + pH 8.5 Alkaline,15L Family Tank,"Large-family purifier elevating water pH to 8.0-8.5 while replenishing essential calcium & magnesium.",
+aqp_dsp_001,AQP-DSP-001,AquaPure Arctic Floor Hot & Cold Dispenser,Water Dispensers,11499,3-Tap Hot / Normal / Cold,3L Cold / 1.5L Hot SS,"Floor-standing compressor-cooled dispenser with child-safety hot water lock.",
+aqp_pmp_001,AQP-PMP-001,AquaPure 100 GPD Heavy-Duty RO Booster Pump,Water Pumps,2199,24V DC Diaphragm 130 PSI,100 GPD / 1.8 LPM,"Pure copper winding 24V DC booster pump delivering stable 130 PSI membrane feed pressure.",
+aqp_flt_001,AQP-FLT-001,AquaPure 10-Inch Heavy Pre-Filter Housing Kit,Water Filters,899,10-Inch Clear Bowl + 5-Micron Spun,1/4 & 3/8 Ports,"Transparent virgin polypropylene pre-filter bowl with brass threads and spanner.",
+aqp_mem_001,AQP-MEM-001,AquaPure 80 GPD High-TDS RO Membrane,RO Membranes,1299,0.0001 Micron TFC Spiral Sheet,80 GPD / 97% Rejection,"13-layer polyamide thin-film composite RO membrane rated up to 2500 ppm borewell TDS.",
+aqp_crt_001,AQP-CRT-001,AquaPure 8-in-1 Alkaline Mineral Cartridge,Filter Cartridges,899,pH 8.5 + ORP -150mV + Ca/Mg,6000 Liters,"Natural mineral ceramic balls raising acidic RO water pH to crisp alkaline 8.5.",
+aqp_acc_001,AQP-ACC-001,AquaPure Digital TDS-3 & Temperature Meter,Accessories,499,0-9990 PPM Titanium Probe,Auto Temp Compensation,"Factory-calibrated digital water quality tester measuring TDS ppm and water temperature.",

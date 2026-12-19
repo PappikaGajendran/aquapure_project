@@ -1,0 +1,13 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+    <!-- Solenoid Valve & Flow Restrictor Spare Part -->
+    <path android:fillColor="#37474F" android:pathData="M36,24 h48 v34 h-48 z" />
+    <path android:fillColor="#0288D1" android:pathData="M42,30 h36 v22 h-36 z" />
+    <path android:fillColor="#B0BEC5" android:pathData="M20,68 h80 v20 h-80 z" />
+    <path android:fillColor="#78909C" android:pathData="M46,58 h28 v36 h-28 z" />
+    <path android:fillColor="#FFCA28" android:pathData="M52,14 h16 v10 h-16 z" />
+    <path android:fillColor="#01579B" android:pathData="M14,72 h10 v12 h-10 z M96,72 h10 v12 h-10 z" />
+</vector>

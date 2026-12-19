@@ -1,0 +1,12 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+    <!-- 24V/36V SMPS Power Adapter & Controller -->
+    <path android:fillColor="#263238" android:pathData="M22,30 h76 a8,8 0 0 1 8,8 v46 a8,8 0 0 1 -8,8 h-76 a8,8 0 0 1 -8,-8 v-46 a8,8 0 0 1 8,-8 z" />
+    <path android:fillColor="#0277BD" android:pathData="M32,40 h56 v24 h-56 z" />
+    <path android:fillColor="#00E676" android:pathData="M40,74 a4,4 0 1 0 8,0 a4,4 0 1 0 -8,0" />
+    <path android:fillColor="#90A4AE" android:pathData="M56,72 h28 v6 h-28 z" />
+    <path android:fillColor="#546E7A" android:pathData="M38,18 h14 v12 h-14 z M68,18 h14 v12 h-14 z" />
+</vector>

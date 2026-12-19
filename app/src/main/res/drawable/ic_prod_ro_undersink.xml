@@ -1,0 +1,14 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+    <!-- Under-Sink Compact RO Unit -->
+    <path android:fillColor="#E1F5FE" android:pathData="M16,26 h88 a8,8 0 0 1 8,8 v60 a8,8 0 0 1 -8,8 h-88 a8,8 0 0 1 -8,-8 v-60 a8,8 0 0 1 8,-8 z" />
+    <path android:fillColor="#0288D1" android:pathData="M24,36 h20 v56 h-20 z" />
+    <path android:fillColor="#03A9F4" android:pathData="M50,36 h20 v56 h-20 z" />
+    <path android:fillColor="#26C6DA" android:pathData="M76,36 h20 v56 h-20 z" />
+    <path android:fillColor="#01579B" android:pathData="M20,30 h80 v10 h-80 z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M28,50 h12 v26 h-12 z M54,50 h12 v26 h-12 z M80,50 h12 v26 h-12 z" />
+    <path android:fillColor="#00B0FF" android:pathData="M42,16 h36 v14 h-36 z" />
+</vector>

@@ -1,0 +1,11 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+    <!-- Hollow Fiber UF Membrane -->
+    <path android:fillColor="#E0F7FA" android:pathData="M36,20 h48 a6,6 0 0 1 6,6 v68 a6,6 0 0 1 -6,6 h-48 a6,6 0 0 1 -6,-6 v-68 a6,6 0 0 1 6,-6 z" />
+    <path android:fillColor="#00ACC1" android:pathData="M42,26 h36 v68 h-36 z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M46,32 h4 v56 h-4 z M54,32 h4 v56 h-4 z M62,32 h4 v56 h-4 z M70,32 h4 v56 h-4 z" />
+    <path android:fillColor="#006064" android:pathData="M44,12 h32 v10 h-32 z M44,98 h32 v10 h-32 z" />
+</vector>

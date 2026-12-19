@@ -1,0 +1,13 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+    <!-- Countertop Instant Hot/Cold Dispenser -->
+    <path android:fillColor="#E3F2FD" android:pathData="M24,24 h72 a10,10 0 0 1 10,10 v68 a8,8 0 0 1 -8,8 h-76 a8,8 0 0 1 -8,-8 v-68 a10,10 0 0 1 10,-10 z" />
+    <path android:fillColor="#0277BD" android:pathData="M24,24 h72 a10,10 0 0 1 10,10 v16 h-92 v-16 a10,10 0 0 1 10,-10 z" />
+    <path android:fillColor="#1565C0" android:pathData="M34,56 h52 v34 h-52 z" />
+    <path android:fillColor="#B3E5FC" android:pathData="M50,64 h20 v22 h-20 z" />
+    <path android:fillColor="#00E5FF" android:pathData="M44,36 a4,4 0 1 0 8,0 a4,4 0 1 0 -8,0 M68,36 a4,4 0 1 0 8,0 a4,4 0 1 0 -8,0" />
+    <path android:fillColor="#455A64" android:pathData="M30,94 h60 v10 h-60 z" />
+</vector>

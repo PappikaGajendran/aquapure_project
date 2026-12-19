@@ -1,0 +1,15 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+    <!-- Floor-Standing Hot & Cold Water Dispenser -->
+    <path android:fillColor="#FFFFFF" android:pathData="M36,34 h48 a4,4 0 0 1 4,4 v70 h-56 v-70 a4,4 0 0 1 4,-4 z" />
+    <path android:fillColor="#CFD8DC" android:pathData="M32,104 h56 v6 h-56 z" />
+    <path android:fillColor="#29B6F6" android:pathData="M44,10 h32 a6,6 0 0 1 6,6 v18 h-44 v-18 a6,6 0 0 1 6,-6 z" />
+    <path android:fillColor="#81D4FA" android:pathData="M42,18 h36 v14 h-36 z" />
+    <path android:fillColor="#0D47A1" android:pathData="M40,42 h40 v26 h-40 z" />
+    <path android:fillColor="#E53935" android:pathData="M46,50 h6 v10 h-6 z" />
+    <path android:fillColor="#1E88E5" android:pathData="M68,50 h6 v10 h-6 z" />
+    <path android:fillColor="#ECEFF1" android:pathData="M42,74 h36 v26 h-36 z" />
+</vector>

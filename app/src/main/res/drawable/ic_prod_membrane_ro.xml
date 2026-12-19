@@ -1,0 +1,13 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+    <!-- Spiral-Wound High-TDS RO Membrane -->
+    <path android:fillColor="#0277BD" android:pathData="M40,22 h40 v76 h-40 z" />
+    <path android:fillColor="#29B6F6" android:pathData="M44,28 h32 v64 h-32 z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M54,10 h12 v100 h-12 z" />
+    <path android:fillColor="#01579B" android:pathData="M38,24 h44 v6 h-44 z M38,90 h44 v6 h-44 z" />
+    <path android:fillColor="#E1F5FE" android:pathData="M46,42 h28 v36 h-28 z" />
+    <path android:fillColor="#0288D1" android:pathData="M50,48 h20 v4 h-20 z M50,58 h20 v4 h-20 z M50,68 h20 v4 h-20 z" />
+</vector>

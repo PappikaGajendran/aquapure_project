@@ -1,0 +1,67 @@
+# Android & Gradle build outputs / local config
+*.iml
+.gradle/
+.kotlin/
+/build/
+app/build/
+.build-outputs/
+captures/
+.externalNativeBuild/
+.cxx/
+/local.properties
+local.properties
+.android-preview/
+
+# IDE metadata
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+
+# Node dependencies & web build outputs
+node_modules/
+admin-panel/node_modules/
+admin-panel/dist/
+functions/node_modules/
+.vercel/
+
+# Environment files & secrets (keep .env.example templates tracked)
+.env
+.env.local
+.env.*.local
+admin-panel/.env
+admin-panel/.env.local
+admin-panel/.env.*.local
+functions/.env
+functions/.env.local
+functions/.env.*.local
+!.env.example
+!admin-panel/.env.example
+!functions/.env.example
+
+# Keystores, certificates, and service account credentials
+debug.keystore
+debug.keystore.base64
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+*service-account*.json
+*serviceAccount*.json
+*adminsdk*.json
+
+# Temporary & emulator log files
+*.log
+*-debug.log
+firestore-debug.log
+firebase-debug.log*
+ui-debug.log*
+pglite-debug.log*
+
+# OS generated files
+.DS_Store
+Thumbs.db

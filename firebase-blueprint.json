@@ -1,0 +1,401 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Customer-facing AquaPure catalog product without wholesale pricing.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Product display name" },
+        "sku": { "type": "string", "description": "Unique product SKU" },
+        "description": { "type": "string", "description": "Product specifications and description" },
+        "category": { "type": "string", "description": "One of the 8 AquaPure product categories" },
+        "customerPrice": { "type": "number", "description": "Retail customer price in INR" },
+        "stockQuantity": { "type": "integer", "description": "Available inventory units" },
+        "rating": { "type": "number", "description": "Average customer rating 0-5" },
+        "reviewCount": { "type": "integer", "description": "Total customer reviews" },
+        "available": { "type": "boolean", "description": "Whether product is active for sale" },
+        "imageKey": { "type": "string", "description": "Local drawable key matching the product category/model" },
+        "imageUrl": { "type": "string", "description": "Optional Cloudinary or ImgBB HTTPS image URL" },
+        "stages": { "type": "string", "description": "Purification stages or technical spec summary" },
+        "capacity": { "type": "string", "description": "Storage capacity or flow rate" },
+        "warrantyMonths": { "type": "integer", "description": "Manufacturer warranty in months" },
+        "featured": { "type": "boolean", "description": "Shown in home featured carousel" },
+        "bestSeller": { "type": "boolean", "description": "Shown in home best sellers" },
+        "recentlyAdded": { "type": "boolean", "description": "Shown in recently added section" },
+        "recommended": { "type": "boolean", "description": "Shown in recommended section" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": [
+        "name",
+        "sku",
+        "description",
+        "category",
+        "customerPrice",
+        "stockQuantity",
+        "rating",
+        "reviewCount",
+        "available",
+        "imageKey",
+        "stages",
+        "capacity",
+        "warrantyMonths",
+        "featured",
+        "bestSeller",
+        "recentlyAdded",
+        "recommended",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DealerProduct": {
+      "title": "DealerProduct",
+      "description": "Wholesale pricing isolated for approved dealers and admins only.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "description": "Matching product ID" },
+        "sku": { "type": "string", "description": "Product SKU" },
+        "wholesalePrice": { "type": "number", "description": "Dealer wholesale unit price in INR" },
+        "minBulkQty": { "type": "integer", "description": "Minimum bulk order quantity" },
+        "bulkTierQty": { "type": "integer", "description": "Quantity threshold for extra tier discount" },
+        "bulkTierDiscountPercent": { "type": "number", "description": "Extra discount percentage at bulkTierQty" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": [
+        "productId",
+        "sku",
+        "wholesalePrice",
+        "minBulkQty",
+        "bulkTierQty",
+        "bulkTierDiscountPercent",
+        "updatedAt"
+      ]
+    },
+    "CustomerProfile": {
+      "title": "CustomerProfile",
+      "description": "Customer profile and referral metadata.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID" },
+        "fullName": { "type": "string", "description": "Customer full name" },
+        "email": { "type": "string", "description": "Customer email address" },
+        "phone": { "type": "string", "description": "Customer mobile number" },
+        "photoUrl": { "type": "string", "description": "Optional profile avatar URL" },
+        "referralCode": { "type": "string", "description": "Unique AquaPure referral code" },
+        "referredBy": { "type": "string", "description": "Optional referrer code" },
+        "referralCredits": { "type": "integer", "description": "Earned referral wallet credits in INR" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": [
+        "userId",
+        "fullName",
+        "email",
+        "phone",
+        "referralCode",
+        "referralCredits",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CustomerAddress": {
+      "title": "CustomerAddress",
+      "description": "Saved customer delivery address with OpenStreetMap coordinates.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "label": { "type": "string" },
+        "recipientName": { "type": "string" },
+        "phone": { "type": "string" },
+        "addressLine": { "type": "string" },
+        "city": { "type": "string" },
+        "pincode": { "type": "string" },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "defaultAddress": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "label",
+        "recipientName",
+        "phone",
+        "addressLine",
+        "city",
+        "pincode",
+        "latitude",
+        "longitude",
+        "defaultAddress",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CustomerCartItem": {
+      "title": "CustomerCartItem",
+      "description": "Persistent per-customer shopping cart item stored in Firestore.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "productId": { "type": "string" },
+        "productName": { "type": "string" },
+        "sku": { "type": "string" },
+        "category": { "type": "string" },
+        "imageKey": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "unitPrice": { "type": "number" },
+        "quantity": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "productId",
+        "productName",
+        "sku",
+        "category",
+        "imageKey",
+        "unitPrice",
+        "quantity",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CustomerNotification": {
+      "title": "CustomerNotification",
+      "description": "Per-user order, payment, delivery, service, and dealer notifications.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "type": { "type": "string", "enum": ["ORDER", "PAYMENT", "DELIVERY", "SERVICE", "DEALER"] },
+        "referenceId": { "type": "string" },
+        "readFlag": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "body", "type", "referenceId", "readFlag", "createdAt"]
+    },
+    "DealerApplication": {
+      "title": "DealerApplication",
+      "description": "B2B Dealer registration, role marker, and approval status.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "role": { "type": "string", "enum": ["DEALER"] },
+        "businessName": { "type": "string" },
+        "ownerName": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "gstNumber": { "type": "string" },
+        "city": { "type": "string" },
+        "address": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED"] },
+        "adminNotes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "businessName",
+        "ownerName",
+        "email",
+        "phone",
+        "gstNumber",
+        "city",
+        "address",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DealerCartItem": {
+      "title": "DealerCartItem",
+      "description": "Persistent B2B bulk cart item strictly restricted to approved dealers.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "productId": { "type": "string" },
+        "productName": { "type": "string" },
+        "sku": { "type": "string" },
+        "category": { "type": "string" },
+        "imageKey": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "wholesalePrice": { "type": "number" },
+        "minBulkQty": { "type": "integer" },
+        "bulkTierQty": { "type": "integer" },
+        "bulkTierDiscountPercent": { "type": "number" },
+        "quantity": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "productId",
+        "productName",
+        "sku",
+        "category",
+        "imageKey",
+        "wholesalePrice",
+        "minBulkQty",
+        "bulkTierQty",
+        "bulkTierDiscountPercent",
+        "quantity",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer or Dealer order synchronized across Android App, Firestore, and Admin Panel.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "orderNumber": { "type": "string" },
+        "orderType": { "type": "string", "enum": ["CUSTOMER", "DEALER"] },
+        "customerName": { "type": "string" },
+        "customerEmail": { "type": "string" },
+        "customerPhone": { "type": "string" },
+        "deliveryAddress": { "type": "string" },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "items": { "type": "array", "description": "Bounded list of ordered line items (max 50)" },
+        "itemCount": { "type": "integer" },
+        "subtotal": { "type": "number" },
+        "discountAmount": { "type": "number" },
+        "deliveryFee": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["RAZORPAY_TEST", "CASH_ON_DELIVERY", "DEALER_INVOICE"] },
+        "paymentStatus": { "type": "string", "enum": ["PENDING", "PAID", "FAILED"] },
+        "razorpayPaymentId": { "type": "string" },
+        "razorpayOrderId": { "type": "string" },
+        "orderStatus": { "type": "string", "enum": ["PLACED", "CONFIRMED", "PACKED", "SHIPPED", "DELIVERED", "CANCELLED", "REJECTED"] },
+        "emailStatus": { "type": "string" },
+        "smsStatus": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "orderNumber",
+        "orderType",
+        "customerName",
+        "customerEmail",
+        "customerPhone",
+        "deliveryAddress",
+        "latitude",
+        "longitude",
+        "items",
+        "itemCount",
+        "subtotal",
+        "discountAmount",
+        "deliveryFee",
+        "totalAmount",
+        "paymentMethod",
+        "paymentStatus",
+        "orderStatus",
+        "emailStatus",
+        "smsStatus",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ServiceBooking": {
+      "title": "ServiceBooking",
+      "description": "Water purifier maintenance and installation service booking.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "bookingCode": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerPhone": { "type": "string" },
+        "customerEmail": { "type": "string" },
+        "serviceCategory": { "type": "string" },
+        "purifierModel": { "type": "string" },
+        "preferredDate": { "type": "string" },
+        "address": { "type": "string" },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "notes": { "type": "string" },
+        "status": { "type": "string", "enum": ["REQUESTED", "ASSIGNED", "IN_PROGRESS", "COMPLETED", "CANCELLED"] },
+        "technicianName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "bookingCode",
+        "customerName",
+        "customerPhone",
+        "customerEmail",
+        "serviceCategory",
+        "purifierModel",
+        "preferredDate",
+        "address",
+        "latitude",
+        "longitude",
+        "notes",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminRole": {
+      "title": "AdminRole",
+      "description": "Admin authorization marker document.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "email", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Public customer catalog of 56+ AquaPure products (wholesale prices excluded)"
+    },
+    "/dealerProducts/{productId}": {
+      "schema": { "$ref": "#/entities/DealerProduct" },
+      "description": "Wholesale pricing catalog accessible only to approved dealers and admins"
+    },
+    "/customers/{userId}": {
+      "schema": { "$ref": "#/entities/CustomerProfile" },
+      "description": "Customer profile records isolated by userId"
+    },
+    "/customers/{userId}/addresses/{addressId}": {
+      "schema": { "$ref": "#/entities/CustomerAddress" },
+      "description": "Saved OpenStreetMap delivery addresses per customer"
+    },
+    "/customers/{userId}/cart/{productId}": {
+      "schema": { "$ref": "#/entities/CustomerCartItem" },
+      "description": "Persistent per-customer shopping cart items synchronized across sessions"
+    },
+    "/customers/{userId}/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/CustomerNotification" },
+      "description": "In-app and push notification log per customer"
+    },
+    "/dealers/{userId}": {
+      "schema": { "$ref": "#/entities/DealerApplication" },
+      "description": "Dealer registration applications, dealer role, and approval status"
+    },
+    "/dealers/{userId}/cart/{productId}": {
+      "schema": { "$ref": "#/entities/DealerCartItem" },
+      "description": "B2B bulk shopping cart items restricted to approved dealers"
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Unified customer and dealer orders with unique orderNumber"
+    },
+    "/serviceBookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/ServiceBooking" },
+      "description": "Water purifier maintenance and installation bookings"
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRole" },
+      "description": "Admin role directory"
+    }
+  }
+}
